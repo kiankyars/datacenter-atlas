@@ -16,7 +16,7 @@ import unittest
 from unittest.mock import patch
 from uuid import NAMESPACE_URL, uuid5
 
-from datacenter_atlas.dataset_update import ROOT, UpdateError, _inherited_campus_locator, build_update, update_payloads, validate_update
+from datacenter_atlas.dataset_update import ROOT, UpdateError, _inherited_campus_locator, _shared_address_identity, build_update, update_payloads, validate_update
 from datacenter_atlas import models, public_site
 
 
@@ -222,6 +222,77 @@ class DatasetUpdateTests(unittest.TestCase):
                 self.spec["additions"] = [{**valid, **changes}]
                 with self.assertRaisesRegex(UpdateError, expected):
                     self.payloads()
+
+    def test_legacy_government_address_requires_both_same_campus_identities(self):
+        self.spec["format"] = "datacenter-atlas-update-input-v2"
+        first = self.spec["additions"][0]
+        first["locator"].update(scope="reviewed_site_locator", scope_class="government_address_point", source_id="address")
+        first["context_source_ids"] = ["first-identity"]
+        for alias, kind in [("address", "government_record"), ("first-identity", "company_disclosure")]:
+            self.sources["sources"].append({**self.sources["sources"][0], "id": alias, "kind": kind,
+                                           "source_url": "https://example.org/" + alias})
+        donor = self.prepare_existing_campus()
+        with (self.root / "first/evidence.csv").open() as fp:
+            original = {r["source_url"]: r for r in csv.DictReader(fp)}
+        old_identity = original["https://example.org/first-identity"]["evidence_id"]
+        a = self.spec["additions"][0]
+        a["context_source_ids"] = []
+        a["locator"] = {"reuse_from_project_id": donor["project_id"], "geometry_evidence_id": donor["geometry_evidence_id"],
+                        "geometry_evidence_ids": [donor["geometry_evidence_id"]], "geometry_identity_evidence_ids": [],
+                        "scope": "reviewed_site_locator", "identity_review": "Both numbered facilities share the civic address."}
+        a["campus_address_review"] = {"baseline_identity_evidence_id": old_identity, "project_identity_source_id": "second-identity",
+                                      "civic_address": "1 Example Road"}
+        claim = {"project_stable_key": a["project_stable_key"], "physical_site_stable_key": a["physical_site_stable_key"],
+                 "geometry_evidence_id": donor["geometry_evidence_id"], "baseline_identity_evidence_id": old_identity, "civic_address": "1 Example Road"}
+        new_source = {**self.sources["sources"][0], "id": "second-identity", "source_url": "https://example.org/second-identity",
+                      "extraction": {"shared_campus_address": claim}}
+        self.sources["sources"].append(new_source)
+        payload, _ = self.payloads()
+        members = {r["project_stable_key"]: r for r in csv.DictReader(io.StringIO(payload["projects.csv"].decode()))}
+        new = members[a["project_stable_key"]]
+        self.assertEqual(members[donor["project_stable_key"]], donor)
+        for field in donor:
+            if field.startswith(("geometry_", "horizontal_uncertainty")) or field in {"longitude", "latitude"}:
+                self.assertEqual(new[field], donor[field], field)
+        after = {r["source_url"]: r for r in csv.DictReader(io.StringIO(payload["evidence.csv"].decode()))}
+        self.assertEqual(after["https://example.org/first-identity"], original["https://example.org/first-identity"])
+        self.assertEqual(json.loads(after["https://example.org/second-identity"]["project_ids_json"]), [new["project_id"]])
+        self.assertIn("context:geometry_identity", json.loads(after["https://example.org/second-identity"]["roles_json"]))
+        old_evidence = {r["evidence_id"]: r for r in original.values()}
+        for wrong, failed in [
+            ({"geometry_type": "Polygon"}, "government campus address point"),
+            ({"geometry_use_scope": "project_locator"}, "government campus address point"),
+            ({"geometry_scope_class": "building_footprint"}, "government campus address point"),
+            ({"geometry_source_entity_kind": "building"}, "government campus address point"),
+            ({"geometry_authority_class": "commercial_directory"}, "government campus address point"),
+            ({"geometry_derivation": "georeferenced_source_map"}, "government campus address point"),
+        ]:
+            with self.subTest(donor=wrong), self.assertRaisesRegex(UpdateError, failed):
+                _shared_address_identity(a, {donor["project_id"]: {**donor, **wrong}}, old_evidence, {}, {})
+        for field, value in [("kind", "news"), ("project_ids_json", '["other"]'), ("roles_json", '["physical_status"]')]:
+            unrelated = {**old_evidence, old_identity: {**old_evidence[old_identity], field: value}}
+            with self.subTest(identity=field), self.assertRaisesRegex(UpdateError, "baseline project"):
+                _shared_address_identity(a, {donor["project_id"]: donor}, unrelated, {}, {})
+        for obj, key, bad, message in [
+            (self.spec, "format", "datacenter-atlas-update-input-v1", "requires v2"),
+            (a["campus_address_review"], "baseline_identity_evidence_id", donor["geometry_evidence_id"], "baseline project"),
+            (a["campus_address_review"], "project_identity_source_id", "unknown", "separate primary"),
+            (new_source, "source_url", "https://example.org/first-identity", "separate primary"),
+            (new_source, "kind", "news", "separate primary"),
+            (a["locator"], "scope", "project_locator", "requires campus scope"),
+            (a["locator"], "geometry_evidence_ids", [], "nonempty unique list"),
+            (claim, "project_stable_key", "curated:different-project", "project, campus and selected"),
+            (claim, "civic_address", "9 Another Road", "project, campus and selected"),
+            (claim, "geometry_evidence_id", old_identity, "project, campus and selected"),
+        ]:
+            with self.subTest(key=key, value=bad):
+                value, obj[key] = obj[key], bad
+                with self.assertRaisesRegex(UpdateError, message):
+                    self.payloads()
+                obj[key] = value
+        del a["campus_address_review"]
+        with self.assertRaisesRegex(UpdateError, "requires campus scope"):
+            self.payloads()
 
     def test_explicit_existing_point_locator_reuse_preserves_original_fields(self):
         original = self.prepare_existing_campus()

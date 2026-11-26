@@ -340,7 +340,46 @@ def _site_from_project(project, name):
     site.update({key + "_json": _json([project[field]]) for key, field in lists.items()})
     return site
 
-def _inherited_campus_locator(locator, site, baseline_projects, baseline_evidence):
+def _shared_address_identity(item, projects, evidence, sources, details):
+    """Verify both project identities before reusing a legacy government campus address."""
+    locator = item["locator"]
+    donor = projects.get(locator.get("reuse_from_project_id"))
+    review = item["campus_address_review"]
+    _require(isinstance(review, dict) and donor is not None and "geometry_evidence_ids" in locator,
+             "a shared campus address review needs an inherited locator and its complete evidence bundle")
+    _require(donor["geometry_use_scope"] == "reviewed_site_locator" and donor["geometry_type"] == "Point"
+             and donor["geometry_source_entity_kind"] == "campus" and donor["geometry_scope_class"] == "government_address_point"
+             and (donor["geometry_authority_class"], donor["geometry_derivation"]) in {
+                 ("official_source", "direct_geometry"), ("compiled_reference", "coordinate_transform")},
+             "shared address review requires a reviewed government campus address point")
+    point = evidence.get(donor["geometry_evidence_id"])
+    previous = evidence.get(_text(review.get("baseline_identity_evidence_id"), "baseline address identity evidence"))
+    primary_kinds = {"company_disclosure", "government_record", "regulatory_filing"}
+    identity_roles = set(json.loads(previous["roles_json"])) if previous else set()
+    _require(point and point["kind"] == "government_record" and previous and previous["kind"] in primary_kinds
+             and previous["source_url"] != point["source_url"] and donor["project_id"] in json.loads(previous["project_ids_json"])
+             and identity_roles and identity_roles <= {"context:identity", "context:geometry_identity"},
+             "shared campus address needs separate identity evidence linked to the baseline project")
+    alias = _text(review.get("project_identity_source_id"), "new project campus address source")
+    source = sources.get(alias)
+    _require(source and source["kind"] in primary_kinds
+             and source["source_url"] not in {previous["source_url"], point["source_url"]},
+             "shared campus address needs a separate primary source for the new project")
+    address = _text(review.get("civic_address"), "shared civic address")
+    expected = {
+        "project_stable_key": item["project_stable_key"],
+        "physical_site_stable_key": donor["physical_site_stable_key"],
+        "geometry_evidence_id": point["evidence_id"],
+        "baseline_identity_evidence_id": previous["evidence_id"],
+        "civic_address": address,
+    }
+    extraction = details[alias].get("extraction")
+    _require(isinstance(extraction, dict) and extraction.get("shared_campus_address") == expected,
+             "new project source must identify the project, campus and selected civic address")
+    return alias
+
+
+def _inherited_campus_locator(locator, site, baseline_projects, baseline_evidence, *, reviewed_address=False):
     """Reuse a pinned baseline locator, without reinterpreting its legacy sources."""
     allowed = {"reuse_from_project_id", "geometry_evidence_id", "geometry_evidence_ids", "geometry_identity_evidence_ids",
                "scope", "identity_review"}
@@ -352,7 +391,8 @@ def _inherited_campus_locator(locator, site, baseline_projects, baseline_evidenc
     _require(reference["site_id"] == site["site_id"]
              and reference["physical_site_stable_key"] == site["physical_site_stable_key"],
              "locator reference must belong to the same baseline site")
-    _require(locator.get("scope") == reference["geometry_use_scope"] == "campus_locator",
+    scope = "reviewed_site_locator" if reviewed_address else "campus_locator"
+    _require(locator.get("scope") == reference["geometry_use_scope"] == scope,
              "locator inheritance requires campus scope")
     _text(locator.get("identity_review"), "locator identity review")
     _require(reference["geometry_type"] in {"Point", "Polygon"}
@@ -641,9 +681,13 @@ def update_payloads(input_path: Path, *, root: Path = ROOT):
         status_method, status_role = _status(status, sources, updated, project_key=key, is_v2=is_v2,
                                              source_details=source_details, admission=True)
         inherited_evidence_ids = []
+        address_identity = None
+        if "campus_address_review" in item:
+            _require(is_v2, "shared campus address review requires v2")
+            address_identity = _shared_address_identity(item, baseline_projects, baseline_evidence, sources, source_details)
         if "reuse_from_project_id" in locator:
             geometry_fields, inherited_evidence_ids = _inherited_campus_locator(
-                locator, baseline_sites.get(site_key), baseline_projects, baseline_evidence)
+                locator, baseline_sites.get(site_key), baseline_projects, baseline_evidence, reviewed_address=bool(address_identity))
         else:
             geometry_fields = _point_locator(locator, sources, updated)
             geometry = locator["geometry"]
@@ -659,6 +703,8 @@ def update_payloads(input_path: Path, *, root: Path = ROOT):
         pid = str(uuid5(NAMESPACE_URL, key))
         sid = existing_site["site_id"] if existing_site else "vcc-site-" + _sha(site_key.encode())[:20]
         if inherited_evidence_ids:
+            if address_identity:
+                associate(address_identity, pid, "context:geometry_identity")
             for evidence_id in inherited_evidence_ids:
                 evidence_row = evidence_by_id[evidence_id]
                 evidence_row["project_ids_json"] = _json(sorted(set(json.loads(evidence_row["project_ids_json"])) | {pid}))

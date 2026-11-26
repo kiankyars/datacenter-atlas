@@ -108,6 +108,15 @@ project keys, status observations and a `site_identity_review` on each addition.
 `campus_locator` with its full set of location evidence. Omit `existing_site_id` for a new
 campus. A later update can reference the published site ID and inherit its reviewed locator.
 
+For an existing government civic address recorded as a `reviewed_site_locator`, v2 can
+reuse that exact point after a project-specific `campus_address_review`. Pin the donor
+project, complete geometry evidence bundle and original scope in the inherited locator.
+The review supplies `civic_address`, the donor's `baseline_identity_evidence_id`, and a
+separate primary `project_identity_source_id` establishing the new project's place on that
+campus. The new source's `extraction.shared_campus_address` records the same civic address,
+baseline identity and geometry evidence IDs, and both the project and physical site stable
+keys. Preserve the donor's precision and uncertainty in full.
+
 `verified_construction_core/2026-10-29-research-hundredeighteenth` adds two sites and two projects:
 **932 sites and 1,000 projects in 87 countries**. CRA DC Tower Žižkov in Prague and STTGDC SIN6
 (STT Singapore 6) in Loyang record existing commercial data-centre operation.
