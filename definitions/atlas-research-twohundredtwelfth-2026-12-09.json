@@ -1,0 +1,802 @@
+{
+  "format": "datacenter-atlas-update-input-v2",
+  "updated_at": "2026-12-09",
+  "output": "verified_construction_core/2026-12-09-research-twohundredtwelfth",
+  "base_dataset": "verified_construction_core/2026-12-09-research-twohundredeleventh",
+  "base_manifest_sha256": "24f23aa975fef390aa6ad7936e9034c3d13c86417123b847685504a7a9ff3b9f",
+  "source_files": [
+    {
+      "path": "sources/research-countries-2026-12-09-twohundredtwelfth-primary-sources.json",
+      "sha256": "b29087f2d782bed28a05b0ee9a0609d1bacca578a567f32b0a6ced0da2a32f73"
+    }
+  ],
+  "additions": [
+    {
+      "project_stable_key": "curated:adam-madrid-tecnoalcala:existing-operations",
+      "physical_site_stable_key": "curated:adam-madrid-tecnoalcala",
+      "site_name": "Adam Madrid TecnoAlcalá",
+      "name": "Adam Madrid TecnoAlcalá, existing colocation operations",
+      "country": "Spain",
+      "country_iso_a2": "ES",
+      "roles": [
+        {
+          "role": "operator",
+          "party": "Adam Data Center",
+          "relationship_scope": "current",
+          "source_id": "eu212-madrid-facility"
+        },
+        {
+          "role": "user",
+          "party": "Exoscale",
+          "relationship_scope": "current",
+          "source_id": "eu212-madrid-live"
+        }
+      ],
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-02",
+        "source_id": "eu212-madrid-live",
+        "summary": "Exoscale made its Madrid zone available on December 2 and identified Adam Madrid TecnoAlcalá in Alcalá de Henares as the physical host."
+      },
+      "context_source_ids": [
+        "eu212-madrid-group"
+      ],
+      "locator": {
+        "source_id": "eu212-madrid-address",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -3.338461573771158,
+            40.51472951254782
+          ]
+        },
+        "scope": "reviewed_site_locator",
+        "scope_class": "government_address_point",
+        "authority": "official_source",
+        "derivation": "direct_geometry",
+        "identity_source_ids": [
+          "eu212-madrid-facility",
+          "eu212-madrid-live"
+        ],
+        "method": "CartoCiudad directly returned civic address point 13.PV.MUN_280050103598.",
+        "precision": "Commercial property address point for Calle Punto Mobi 1, Alcalá de Henares.",
+        "identity_review": "Adam gives its Madrid data centre address as Calle Punto Mobi 1 in Parque Tecnológico TecnoAlcalá. Exoscale identifies this named Adam facility as the physical host of its Madrid zone.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The address service gives no point-specific horizontal accuracy estimate."
+      },
+      "distinctness_review": "The nearby Nabiax Alcalá facilities occupy a separately identified property at Avenida Punto Com 23. ES-MAD-1 is the service hosted at Adam’s property.",
+      "successor_review": "The tenant’s December service launch and the operator’s currently displayed Madrid rack offering confirm ongoing commercial operation."
+    },
+    {
+      "project_stable_key": "curated:cypherpunk-morristown:existing-operations",
+      "physical_site_stable_key": "curated:cypherpunk-morristown",
+      "name": "Cypherpunk Morristown data centre",
+      "site_name": "Cypherpunk Morristown",
+      "country": "United States",
+      "country_iso_a2": "US",
+      "locator": {
+        "source_id": "us212-mor-parcel",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -83.2110103169836,
+            36.244216621389405
+          ]
+        },
+        "scope": "project_locator",
+        "scope_class": "government_parcel_reference_point",
+        "authority": "official_source",
+        "derivation": "direct_geometry",
+        "identity_source_ids": [
+          "us212-mor-filing",
+          "us212-mor-agreement",
+          "us212-mor-chamber"
+        ],
+        "method": "Use the representative point returned by the Tennessee Comptroller’s parcel query in WGS 84.",
+        "identity_review": "The acquisition filing names the street address and the agreement names the parcel. The Chamber lists the seller’s mining business at the same address. The state parcel service matches both identifiers.",
+        "precision": "Representative point within the Morristown commercial property.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The state gives no surveyed accuracy for its parcel representative point."
+      },
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-01",
+        "source_id": "us212-mor-mining",
+        "summary": "Cypherpunk reported active mining at the former Merkle facility. It began using the facility in August 2026 and now owns the property through a subsidiary."
+      },
+      "roles": [
+        {
+          "party": "Holston Ridge Holdings LLC",
+          "role": "owner",
+          "relationship_scope": "current",
+          "source_id": "us212-mor-filing"
+        }
+      ],
+      "distinctness_review": "Snapshot 211 has no project named for Morristown, Cypherpunk or this commercial property. The nearest mapped US point is more than 10 km away.",
+      "successor_review": "Cypherpunk reports continuing operations after the November 30 acquisition. The two hosted sites that the issuer describes in other states are separate properties."
+    },
+    {
+      "project_stable_key": "curated:digital-edge-narra1-laguna-technopark:existing-operations",
+      "physical_site_stable_key": "curated:digital-edge-narra1-laguna-technopark",
+      "site_name": "Digital Edge NARRA1, Biñan",
+      "name": "Digital Edge NARRA1, existing colocation operations",
+      "country": "Philippines",
+      "country_iso_a2": "PH",
+      "roles": [
+        {
+          "role": "operator",
+          "party": "Digital Edge",
+          "relationship_scope": "current",
+          "source_id": "ph212-narra-service"
+        }
+      ],
+      "locator": {
+        "source_id": "ph212-narra-specification",
+        "identity_source_ids": [
+          "ph212-narra-service",
+          "ph212-narra-address"
+        ],
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            121.066,
+            14.2734
+          ]
+        },
+        "scope": "reviewed_site_locator",
+        "scope_class": "operator_published_facility_point",
+        "authority": "official_source",
+        "derivation": "direct_geometry",
+        "method": "Use the decimal coordinates printed in the address block of Digital Edge’s NARRA1 facility specification.",
+        "precision": "Operator-published point for the commercial property on East Science Avenue.",
+        "identity_review": "The operator names NARRA1 on East Science Avenue in Laguna Technopark. The facility listing gives the same street and industrial park and explicitly links the MNL1 and NARRA1 names.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The specification does not state surveyed positional accuracy."
+      },
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-08",
+        "source_id": "ph212-narra-presence",
+        "summary": "A network–facility record created on December 8, 2026 lists ACE CDN at Digital Edge MNL1 (NARRA1) in Biñan."
+      },
+      "distinctness_review": "NARRA1 and MNL1 are aliases for one property. The nearest listed campus, VITRO Santa Rosa, is 1.9 km away and has a different operator and address.",
+      "successor_review": "Digital Edge reports NARRA1 opened in March 2023. Its current facility page and the December 2026 network–facility association confirm continuing commercial operations."
+    }
+  ],
+  "status_updates": [
+    {
+      "project_stable_key": "curated:hofheim-marxheim-data-center:rheingaustrasse-201-development",
+      "status": {
+        "value": "under_construction",
+        "as_of": "2026-11-30",
+        "source_id": "eu212-hofheim-groundbreaking",
+        "summary": "The turnkey contractor reports an on-site groundbreaking on November 30. Site setup began October 5. The contractor describes a three-phase build."
+      },
+      "identity_review": "The contractor and the project partner identify DCH GmbH’s three-phase project in Hofheim-Marxheim. The original permit and property reference remain attached to the same project.",
+      "successor_review": "Prime’s December 1 announcement confirms the groundbreaking and states that initial operations are expected in the first quarter of 2028.",
+      "context_source_ids": [
+        "eu212-hofheim-prime"
+      ]
+    }
+  ],
+  "context_updates": [
+    {
+      "project_stable_key": "imported:semiconductor-atlas:applied-digital-polaris-forge-1",
+      "context_kind": "power_readiness",
+      "preserve_status_as_of": "2026-10-07",
+      "identity_review": "The November release names Ellendale and distinguishes its existing IT delivery from the Harwood construction milestone.",
+      "source_ids": [
+        "us212-polaris-november"
+      ],
+      "summary": "Applied Digital reaffirmed its 250 MW operating IT delivery at Ellendale in announcing the first ready-for-service hall at the separate Harwood campus."
+    },
+    {
+      "project_stable_key": "curated:digital-realty-ams5-tupolevlaan-101-schiphol-rijk:existing-operations",
+      "preserve_status_as_of": "2026-09-14",
+      "context_kind": "identity",
+      "source_ids": [
+        "sc212-annex-ams2"
+      ],
+      "summary": "Scaleway lists Interxion AMS5 at Tupolevlaan 101 in its certification annex.",
+      "identity_review": "The address and named facility in the annex corroborate the identity of the colocation provider associated with Scaleway’s reported efficiency figures."
+    },
+    {
+      "project_stable_key": "curated:equinix-wa2-warsaw-poleczki-23:existing-operations",
+      "preserve_status_as_of": "2026-09-30",
+      "context_kind": "identity",
+      "source_ids": [
+        "sc212-annex-waw1"
+      ],
+      "summary": "Scaleway lists Equinix WA2 at Poleczki 23 in its certification annex.",
+      "identity_review": "The address and named facility in the annex corroborate the identity of the colocation provider associated with Scaleway’s reported efficiency figures."
+    }
+  ],
+  "operating_model_updates": [
+    {
+      "project_stable_key": "curated:adam-madrid-tecnoalcala:existing-operations",
+      "operating_model": "retail_colocation",
+      "source_id": "eu212-madrid-facility",
+      "identity_review": "Adam offers individual rack space and dedicated rooms at the named Madrid property."
+    },
+    {
+      "project_stable_key": "curated:hofheim-marxheim-data-center:rheingaustrasse-201-development",
+      "operating_model": "hyperscale_lease",
+      "source_id": "eu212-hofheim-prime",
+      "identity_review": "Prime reports that the Hofheim development is pre-leased to a hyperscaler."
+    },
+    {
+      "project_stable_key": "curated:cypherpunk-morristown:existing-operations",
+      "source_id": "us212-mor-mining",
+      "operating_model": "enterprise_private",
+      "identity_review": "Cypherpunk identifies this as its first owned data centre for its own Zcash mining operations."
+    },
+    {
+      "project_stable_key": "imported:semiconductor-atlas:applied-digital-polaris-forge-1",
+      "source_id": "us212-polaris-fiscal",
+      "operating_model": "hyperscale_lease",
+      "identity_review": "Applied Digital names CoreWeave as the lessee of the Polaris Forge 1 campus in Ellendale."
+    },
+    {
+      "project_stable_key": "imported:semiconductor-atlas:applied-digital-polaris-forge-2",
+      "source_id": "us212-polaris-fiscal",
+      "operating_model": "hyperscale_lease",
+      "identity_review": "Applied Digital reports leasing Polaris Forge 2 in Harwood to an investment-grade hyperscaler."
+    },
+    {
+      "project_stable_key": "curated:digital-edge-narra1-laguna-technopark:existing-operations",
+      "source_id": "ph212-narra-specification",
+      "operating_model": "retail_colocation",
+      "identity_review": "NARRA1’s specification offers individual cabinets and cages for colocation."
+    }
+  ],
+  "efficiency_observations": [
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2021-dc2",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-12-31",
+      "target_date": null,
+      "low": 1.5,
+      "base": 1.5,
+      "high": 1.5,
+      "notes": "Scaleway reports annual power usage effectiveness for DC2 (OpCore DC2) in 2021."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2021-dc2",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-12-31",
+      "target_date": null,
+      "low": 0.012,
+      "base": 0.012,
+      "high": 0.012,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC2 (OpCore DC2) in 2021."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2021-dc3",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-12-31",
+      "target_date": null,
+      "low": 1.39,
+      "base": 1.39,
+      "high": 1.39,
+      "notes": "Scaleway reports annual power usage effectiveness for DC3 (OpCore DC3) in 2021."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2021-dc3",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-12-31",
+      "target_date": null,
+      "low": 0.028,
+      "base": 0.028,
+      "high": 0.028,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC3 (OpCore DC3) in 2021."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "source_id": "sc212-2021-dc5",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-12-31",
+      "target_date": null,
+      "low": 1.23,
+      "base": 1.23,
+      "high": 1.23,
+      "notes": "Scaleway reports annual power usage effectiveness for DC5 (OpCore DC5) in 2021."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "source_id": "sc212-2021-dc5",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-12-31",
+      "target_date": null,
+      "low": 0.206,
+      "base": 0.206,
+      "high": 0.206,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC5 (OpCore DC5) in 2021."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2022-dc2",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 1.47,
+      "base": 1.47,
+      "high": 1.47,
+      "notes": "Scaleway reports annual power usage effectiveness for DC2 (OpCore DC2) in 2022."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2022-dc2",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 0.004,
+      "base": 0.004,
+      "high": 0.004,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC2 (OpCore DC2) in 2022."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2022-dc3",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 1.37,
+      "base": 1.37,
+      "high": 1.37,
+      "notes": "Scaleway reports annual power usage effectiveness for DC3 (OpCore DC3) in 2022."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2022-dc3",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 0.002,
+      "base": 0.002,
+      "high": 0.002,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC3 (OpCore DC3) in 2022."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "source_id": "sc212-2022-dc5",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 1.2,
+      "base": 1.2,
+      "high": 1.2,
+      "notes": "Scaleway reports annual power usage effectiveness for DC5 (OpCore DC5) in 2022."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "source_id": "sc212-2022-dc5",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 0.253,
+      "base": 0.253,
+      "high": 0.253,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC5 (OpCore DC5) in 2022."
+    },
+    {
+      "project_stable_key": "curated:iron-mountain-amsterdam-data-center-campus:ams1-existing-operations",
+      "source_id": "sc212-2022-ams1",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 1.32,
+      "base": 1.32,
+      "high": 1.32,
+      "notes": "Scaleway reports annual power usage effectiveness for AMS1 (Iron Mountain AMS-1 in Haarlem) in 2022."
+    },
+    {
+      "project_stable_key": "curated:iron-mountain-amsterdam-data-center-campus:ams1-existing-operations",
+      "source_id": "sc212-2022-ams1",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 0.76,
+      "base": 0.76,
+      "high": 0.76,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for AMS1 (Iron Mountain AMS-1 in Haarlem) in 2022."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2023-dc2",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 1.46,
+      "base": 1.46,
+      "high": 1.46,
+      "notes": "Scaleway reports annual power usage effectiveness for DC2 (OpCore DC2) in 2023."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2023-dc2",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 0.014,
+      "base": 0.014,
+      "high": 0.014,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC2 (OpCore DC2) in 2023."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2023-dc3",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 1.37,
+      "base": 1.37,
+      "high": 1.37,
+      "notes": "Scaleway reports annual power usage effectiveness for DC3 (OpCore DC3) in 2023."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2023-dc3",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 0.001,
+      "base": 0.001,
+      "high": 0.001,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC3 (OpCore DC3) in 2023."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "source_id": "sc212-2023-dc5",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 1.16,
+      "base": 1.16,
+      "high": 1.16,
+      "notes": "Scaleway reports annual power usage effectiveness for DC5 (OpCore DC5) in 2023."
+    },
+    {
+      "project_stable_key": "curated:iron-mountain-amsterdam-data-center-campus:ams1-existing-operations",
+      "source_id": "sc212-2023-ams1",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 1.38,
+      "base": 1.38,
+      "high": 1.38,
+      "notes": "Scaleway reports annual power usage effectiveness for AMS1 (Iron Mountain AMS-1 in Haarlem) in 2023."
+    },
+    {
+      "project_stable_key": "curated:iron-mountain-amsterdam-data-center-campus:ams1-existing-operations",
+      "source_id": "sc212-2023-ams1",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 0.85,
+      "base": 0.85,
+      "high": 0.85,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for AMS1 (Iron Mountain AMS-1 in Haarlem) in 2023."
+    },
+    {
+      "project_stable_key": "curated:digital-realty-ams5-tupolevlaan-101-schiphol-rijk:existing-operations",
+      "source_id": "sc212-2023-ams2",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 1.4,
+      "base": 1.4,
+      "high": 1.4,
+      "notes": "Scaleway reports annual power usage effectiveness for AMS2 (Digital Realty AMS5 in Schiphol-Rijk) in 2023."
+    },
+    {
+      "project_stable_key": "curated:equinix-wa2-warsaw-poleczki-23:existing-operations",
+      "source_id": "sc212-2023-waw1",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 1.51,
+      "base": 1.51,
+      "high": 1.51,
+      "notes": "Scaleway reports annual power usage effectiveness for WAW1 (Equinix WA2 in Warsaw) in 2023."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2024-dc2",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 1.45,
+      "base": 1.45,
+      "high": 1.45,
+      "notes": "Scaleway reports annual power usage effectiveness for DC2 (OpCore DC2) in 2024."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "source_id": "sc212-2024-dc2",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 0.009,
+      "base": 0.009,
+      "high": 0.009,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC2 (OpCore DC2) in 2024."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2024-dc3",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 1.39,
+      "base": 1.39,
+      "high": 1.39,
+      "notes": "Scaleway reports annual power usage effectiveness for DC3 (OpCore DC3) in 2024."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "source_id": "sc212-2024-dc3",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 9e-05,
+      "base": 9e-05,
+      "high": 9e-05,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC3 (OpCore DC3) in 2024."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "source_id": "sc212-2024-dc5",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 1.25,
+      "base": 1.25,
+      "high": 1.25,
+      "notes": "Scaleway reports annual power usage effectiveness for DC5 (OpCore DC5) in 2024."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "source_id": "sc212-2024-dc5",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 0.25,
+      "base": 0.25,
+      "high": 0.25,
+      "notes": "Scaleway reports annual water usage effectiveness per kWh of IT energy for DC5 (OpCore DC5) in 2024."
+    },
+    {
+      "project_stable_key": "curated:iron-mountain-amsterdam-data-center-campus:ams1-existing-operations",
+      "source_id": "sc212-2024-ams1",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 1.38,
+      "base": 1.38,
+      "high": 1.38,
+      "notes": "Scaleway reports annual power usage effectiveness for AMS1 (Iron Mountain AMS-1 in Haarlem) in 2024."
+    },
+    {
+      "project_stable_key": "curated:digital-realty-ams5-tupolevlaan-101-schiphol-rijk:existing-operations",
+      "source_id": "sc212-2024-ams2",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 1.4,
+      "base": 1.4,
+      "high": 1.4,
+      "notes": "Scaleway reports annual power usage effectiveness for AMS2 (Digital Realty AMS5 in Schiphol-Rijk) in 2024."
+    },
+    {
+      "project_stable_key": "curated:equinix-wa2-warsaw-poleczki-23:existing-operations",
+      "source_id": "sc212-2024-waw1",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 1.5,
+      "base": 1.5,
+      "high": 1.5,
+      "notes": "Scaleway reports annual power usage effectiveness for WAW1 (Equinix WA2 in Warsaw) in 2024."
+    }
+  ],
+  "power_observations": [
+    {
+      "project_stable_key": "curated:hofheim-marxheim-data-center:rheingaustrasse-201-development",
+      "source_id": "eu212-hofheim-prime",
+      "metric": "critical_it_mw",
+      "unit": "MW",
+      "stage": "planned",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2026-12-01",
+      "target_date": null,
+      "low": 20,
+      "base": 20,
+      "high": 20,
+      "notes": "Total planned IT capacity for the Hofheim project. Prime expects initial operations in Q1 2028 and gives no delivery date for the complete 20 MW."
+    },
+    {
+      "project_stable_key": "curated:cypherpunk-morristown:existing-operations",
+      "source_id": "us212-mor-filing",
+      "metric": "grid_connection_mw",
+      "stage": "contracted",
+      "method": "reported",
+      "unit": "MW",
+      "as_of_date": "2026-11-30",
+      "target_date": null,
+      "low": 15,
+      "base": 15,
+      "high": 15,
+      "confidence": 0.99,
+      "notes": "Contracted electric supply at closing. The filed agreement identifies two Morristown Power System contracts of 7.5 MW each."
+    },
+    {
+      "project_stable_key": "imported:semiconductor-atlas:applied-digital-polaris-forge-1",
+      "source_id": "us212-polaris-fiscal",
+      "metric": "critical_it_mw",
+      "stage": "operational",
+      "method": "reported",
+      "unit": "MW",
+      "as_of_date": "2026-10-01",
+      "target_date": null,
+      "low": 250,
+      "base": 250,
+      "high": 250,
+      "confidence": 0.99,
+      "notes": "Total critical IT load in the first two operating buildings at Polaris Forge 1 following delivery of the second building’s last phase."
+    },
+    {
+      "project_stable_key": "curated:digital-edge-narra1-laguna-technopark:existing-operations",
+      "source_id": "ph212-narra-opening",
+      "metric": "critical_it_mw",
+      "unit": "MW",
+      "stage": "operational",
+      "method": "reported",
+      "confidence": 0.98,
+      "as_of_date": "2023-03-01",
+      "target_date": null,
+      "low": 10,
+      "base": 10,
+      "high": 10,
+      "notes": "Digital Edge reported 10 MW of capacity at the March 2023 opening. Its NARRA1 specification identifies the figure as facility IT power capacity."
+    }
+  ],
+  "attribution_files": [
+    {
+      "path": "sources/notices/cartociudad-tecnoalcala-attribution.txt",
+      "sha256": "9ea668669ce766cc4f8f875eea184526ee5e5f1da2836e7300da960881ec87e8"
+    }
+  ]
+}
