@@ -1,0 +1,379 @@
+{
+  "format": "datacenter-atlas-update-input-v2",
+  "updated_at": "2026-12-09",
+  "output": "verified_construction_core/2026-12-09-research-twohundredtenth",
+  "base_dataset": "verified_construction_core/2026-11-26-research-twohundredninth",
+  "base_manifest_sha256": "62b7bcd5063c7d9974a832df4e7533d14ece9ed72913ef986d218971d25a4dc1",
+  "source_files": [
+    {
+      "path": "sources/research-countries-2026-12-09-twohundredtenth-primary-sources.json",
+      "sha256": "e9fb19ddb536ee515cec82407b9e9faa0f257d2f5ccbb2051966584719981fa5"
+    }
+  ],
+  "additions": [
+    {
+      "project_stable_key": "curated:greenergy-huuru-data-center-campus:tallinn-dc-1-existing-colocation",
+      "physical_site_stable_key": "curated:greenergy-huuru-data-center-campus",
+      "existing_site_id": "vcc-site-695cedb1c24a33253685",
+      "site_name": "Greenergy Hüüru Data Center Campus",
+      "name": "Greenergy Tallinn DC-1, existing colocation operations",
+      "country": "Estonia",
+      "country_iso_a2": "EE",
+      "site_identity_review": "The certifier names Tallinn DC-1 at the same Hüüru property as the operator’s existing Greenergy campus.",
+      "status": {
+        "value": "operational",
+        "source_id": "ee210-dc1-operator",
+        "as_of": "2026-09-28",
+        "summary": "MCF Group Estonia identifies itself as the operator of the existing Greenergy data centre in Hüüru."
+      },
+      "roles": [
+        {
+          "party": "MCF Group Estonia OÜ",
+          "role": "operator",
+          "relationship_scope": "current",
+          "source_id": "ee210-dc1-operator"
+        }
+      ],
+      "locator": {
+        "reuse_from_project_id": "b4349487-1879-5b90-9064-d1b86cb49850",
+        "geometry_evidence_id": "892c8445-2e50-5df3-b6a3-cb78285accd2",
+        "geometry_evidence_ids": [
+          "20f56b6a-7a02-5d6a-8594-62c37963dc46",
+          "77ce34d0-dde3-553d-906b-ca13e7c339fd",
+          "892c8445-2e50-5df3-b6a3-cb78285accd2"
+        ],
+        "geometry_identity_evidence_ids": [
+          "271d4ec7-9ffe-5ee5-9b50-fbf025df7212",
+          "356a7f87-aa3b-5287-9253-2c4577ff03b9",
+          "afd26c11-e53b-5eb2-8051-d3e580b438d4",
+          "b3ee85bd-b902-5459-b3c0-510bee0b23e5",
+          "f4684aae-8562-5a84-857d-7ce1cf183f8f"
+        ],
+        "scope": "campus_locator",
+        "identity_review": "The operator and certificate agree on Hüüru. This project shares the existing campus reference point and all of its geometry evidence."
+      },
+      "context_source_ids": [
+        "ee210-dc1-certificate",
+        "ee210-dc1-colocation"
+      ],
+      "distinctness_review": "The existing retail halls and their separately tracked expansion share a campus. The operator describes the original halls as in commercial service while it develops the expansion.",
+      "successor_review": "TÜV NORD identifies Tallinn DC-1 in its October 2026 certificate. Greenergy subsequently reported the completed audit in November and continues to offer colocation in the existing halls."
+    },
+    {
+      "project_stable_key": "curated:portus-luxembourg-drosbach:existing-operations",
+      "physical_site_stable_key": "curated:portus-luxembourg-drosbach",
+      "site_name": "Portus Data Centers Luxembourg, Drosbach",
+      "name": "Portus Data Centers Luxembourg, existing colocation operations",
+      "country": "Luxembourg",
+      "country_iso_a2": "LU",
+      "roles": [
+        {
+          "role": "operator",
+          "party": "Portus Data Centers",
+          "relationship_scope": "current",
+          "source_id": "lu210-operating"
+        },
+        {
+          "role": "customer",
+          "party": "RSS Hydro",
+          "relationship_scope": "current",
+          "source_id": "lu210-operating"
+        }
+      ],
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-03",
+        "source_id": "lu210-operating",
+        "summary": "Portus confirms that it operates the Luxembourg facility and that RSS Hydro moved its computing workload there."
+      },
+      "context_source_ids": [
+        "lu210-target",
+        "lu210-offering"
+      ],
+      "locator": {
+        "source_id": "lu210-address",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            6.10969270203114,
+            49.57967161193996
+          ]
+        },
+        "scope": "reviewed_site_locator",
+        "scope_class": "government_address_point",
+        "identity_source_ids": [
+          "lu210-property",
+          "lu210-carrier",
+          "lu210-target"
+        ],
+        "authority": "official_source",
+        "derivation": "direct_geometry",
+        "method": "National BD-Adresses civic point for 12D rue Guillaume J. Kroll, Luxembourg.",
+        "precision": "Commercial property address point for the Drosbach data center in Luxembourg City.",
+        "identity_review": "Cogent identifies European Data Hub at the registered street address. Portus identifies European Data Hub as its Luxembourg facility and locates the operating company at 12D Impasse Drosbach.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The national register provides no accuracy radius for this point."
+      },
+      "distinctness_review": "The Gasperich property is distinct from the two LuxConnect campuses in the prior snapshot. European Data Hub is the earlier name of this same facility.",
+      "successor_review": "Portus confirms continuing Luxembourg operations on December 3. Its commercial facility offering and public news archive were checked in December."
+    }
+  ],
+  "status_updates": [
+    {
+      "project_stable_key": "imported:semiconductor-atlas:scala-tambore-barueri",
+      "status": {
+        "value": "partially_operational",
+        "as_of": "2026-12-07",
+        "source_id": "br210-scala-cerebras",
+        "summary": "Scala and Cerebras report 100 MW of operating IT capacity at Tamboré. The companies signed an agreement to host a future Cerebras deployment there. The announcement gives up to 1 GW at full build-out."
+      },
+      "identity_review": "The announcement identifies Scala’s Tamboré campus in Barueri. The existing record covers the full campus and its phased development.",
+      "successor_review": "The joint December 7 release places current operations at 100 MW of IT capacity. Further campus expansion and the Cerebras installation remain prospective.",
+      "context_source_ids": [
+        "br210-scala-colocation"
+      ]
+    }
+  ],
+  "context_updates": [
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "context_kind": "identity",
+      "source_ids": [
+        "verne210-acquisition",
+        "verne210-historic-campus",
+        "verne210-portfolio",
+        "verne210-history"
+      ],
+      "preserve_status_as_of": "2026-09-11",
+      "summary": "Verne identifies its Iceland operation at Keflavík throughout the Digital 9 and Ardian reporting periods.",
+      "identity_review": "The original operator and investors distinguish one Iceland campus at Keflavík, three Finnish campuses and the London site. The annual Iceland series covers the entire Keflavík operation."
+    }
+  ],
+  "operating_model_updates": [
+    {
+      "project_stable_key": "curated:greenergy-huuru-data-center-campus:tallinn-dc-1-existing-colocation",
+      "source_id": "ee210-dc1-colocation",
+      "operating_model": "retail_colocation",
+      "identity_review": "Greenergy markets individual cabinets to tenants in the operating Hüüru halls."
+    },
+    {
+      "project_stable_key": "curated:portus-luxembourg-drosbach:existing-operations",
+      "operating_model": "retail_colocation",
+      "source_id": "lu210-booking",
+      "identity_review": "Portus explicitly offers individual configured racks at this named commercial location."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-service",
+      "operating_model": "colocation",
+      "identity_review": "Verne's Iceland campus page identifies Keflavík and advertises high-density colocation there."
+    },
+    {
+      "project_stable_key": "imported:semiconductor-atlas:scala-tambore-barueri",
+      "source_id": "br210-scala-cerebras",
+      "operating_model": "colocation",
+      "identity_review": "Scala provides the commercial hosting environment for customer equipment at Tamboré. The joint agreement identifies Cerebras as a future deployment. The earlier facility-specific certificate identifies the colocation service at the campus address."
+    }
+  ],
+  "annual_energy_observations": [
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-accounts-2024",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 135366,
+      "base": 135366,
+      "high": 135366,
+      "notes": "Keflavík campus, calendar 2024. The group's Iceland electricity figure is 135,366,000 kWh, rounded as reported. Administrative offices, gas and transport energy are excluded."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-accounts-2025",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2025-12-31",
+      "target_date": null,
+      "low": 181300,
+      "base": 181300,
+      "high": 181300,
+      "notes": "Keflavík campus, calendar 2025. The group's Iceland energy figure is 181,300,000 kWh. Administrative offices, gas and transport energy are excluded."
+    }
+  ],
+  "efficiency_observations": [
+    {
+      "project_stable_key": "curated:thames-valley-park-former-microsoft-office-campus-earley:outline-application-262274",
+      "source_id": "tvp210-peak-design",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "design",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2026-09-25",
+      "target_date": null,
+      "low": 1.5,
+      "base": 1.5,
+      "high": 1.5,
+      "notes": "The applicant gives a peak-design PUE of approximately 1.5 for the proposed data centre at full build-out."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-d9-2021",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-12-31",
+      "target_date": null,
+      "low": 1.22,
+      "base": 1.22,
+      "high": 1.22,
+      "notes": "Keflavík campus. Digital 9 reports PUE of 1.22 for the September 4 to December 31, 2021 ownership period, including electricity used in construction."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-d9-2022",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "low": 1.3,
+      "base": 1.3,
+      "high": 1.3,
+      "notes": "Keflavík campus, calendar 2022. Digital 9 reports PUE of 1.30 for Verne Global Iceland."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-d9-2023",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 1.24,
+      "base": 1.24,
+      "high": 1.24,
+      "notes": "Keflavík campus, calendar 2023. Digital 9 reports PUE of 1.24 in its Verne Iceland column."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-d9-2023",
+      "metric": "wue",
+      "unit": "L/kWh",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "low": 0.11,
+      "base": 0.11,
+      "high": 0.11,
+      "notes": "Keflavík campus, calendar 2023. Digital 9 reports water usage effectiveness of 0.11 litres per kWh of IT energy."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-operator-2024",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "low": 1.22,
+      "base": 1.22,
+      "high": 1.22,
+      "notes": "Keflavík campus, calendar 2024. Verne reports PUE of 1.22 for its Iceland campus."
+    },
+    {
+      "project_stable_key": "curated:verne-iceland-valhallarbraut-868:existing-operations",
+      "source_id": "verne210-operator-2025",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2025-12-31",
+      "target_date": null,
+      "low": 1.2,
+      "base": 1.2,
+      "high": 1.2,
+      "notes": "Keflavík campus, calendar 2025. Verne reports PUE of 1.2 for its Iceland campus."
+    }
+  ],
+  "power_observations": [
+    {
+      "project_stable_key": "curated:thames-valley-park-former-microsoft-office-campus-earley:outline-application-262274",
+      "source_id": "tvp210-peak-design",
+      "metric": "gross_facility_mw",
+      "unit": "MW",
+      "stage": "design",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2026-09-25",
+      "target_date": null,
+      "low": 110,
+      "base": 110,
+      "high": 110,
+      "notes": "The September 2026 planning statement gives approximately 110 MW of total peak electrical demand at full build-out, including the proposed 72 MW IT load."
+    },
+    {
+      "project_stable_key": "curated:portus-luxembourg-drosbach:existing-operations",
+      "source_id": "lu210-target",
+      "metric": "critical_it_mw",
+      "unit": "MW",
+      "stage": "planned",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-11-27",
+      "target_date": null,
+      "low": 3.4,
+      "base": 3.4,
+      "high": 3.4,
+      "notes": "In November 2024, Portus set a 3.4 MW total IT capacity target for the expanded Luxembourg facility."
+    },
+    {
+      "project_stable_key": "curated:portus-luxembourg-drosbach:existing-operations",
+      "source_id": "lu210-increment",
+      "metric": "critical_it_mw",
+      "unit": "MW",
+      "stage": "installed",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2026-09-01",
+      "target_date": null,
+      "low": 1,
+      "base": 1,
+      "high": 1,
+      "notes": "Portus confirmed an additional 1.0 MW of installed IT capacity on September 1, 2026. This figure covers the expansion increment only."
+    },
+    {
+      "project_stable_key": "imported:semiconductor-atlas:scala-tambore-barueri",
+      "source_id": "br210-scala-cerebras",
+      "metric": "critical_it_mw",
+      "stage": "operational",
+      "unit": "MW",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2026-12-07",
+      "target_date": null,
+      "low": 100,
+      "base": 100,
+      "high": 100,
+      "notes": "The joint statement reports 100 MW of operational IT capacity across the Tamboré campus in Barueri on December 7, 2026."
+    }
+  ]
+}
