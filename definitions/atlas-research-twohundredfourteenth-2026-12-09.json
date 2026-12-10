@@ -1,0 +1,375 @@
+{
+  "format": "datacenter-atlas-update-input-v2",
+  "updated_at": "2026-12-09",
+  "output": "verified_construction_core/2026-12-09-research-twohundredfourteenth",
+  "base_dataset": "verified_construction_core/2026-12-09-research-twohundredthirteenth",
+  "base_manifest_sha256": "55563e3db6838d70c1e5671daa0ccd4b2a29ef2ea7fe69f86d9920bb4636c784",
+  "source_files": [
+    {
+      "path": "sources/research-countries-2026-12-09-twohundredfourteenth-primary-sources.json",
+      "sha256": "ab43661ae57c39ebdadc6480a52c5e34a541763abfe6e32f9518b137ac9e9a75"
+    }
+  ],
+  "additions": [
+    {
+      "project_stable_key": "curated:cologix-mtl2-verdun:existing-operations",
+      "physical_site_stable_key": "curated:cologix-mtl2-verdun",
+      "site_name": "Cologix MTL2, Verdun",
+      "name": "Cologix MTL2, existing colocation operations",
+      "country": "Canada",
+      "country_iso_a2": "CA",
+      "roles": [
+        {
+          "role": "operator",
+          "party": "Cologix",
+          "relationship_scope": "current",
+          "source_id": "ca214-mtl2-operator"
+        }
+      ],
+      "locator": {
+        "source_id": "ca214-mtl2-address",
+        "identity_source_ids": [
+          "ca214-mtl2-operator",
+          "ca214-mtl2-nov"
+        ],
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -73.54129,
+            45.466903
+          ]
+        },
+        "scope": "reviewed_site_locator",
+        "scope_class": "government_address_point",
+        "authority": "official_source",
+        "derivation": "direct_geometry",
+        "method": "Use the Montréal Adresses ponctuelles entry for the operator's published street address.",
+        "precision": "Municipal civic address point for the Verdun property.",
+        "identity_review": "Cologix and the facility registration independently give the same address for MTL2.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The address record gives no feature-level positional uncertainty."
+      },
+      "context_source_ids": [
+        "ca214-mtl2-oct"
+      ],
+      "status": {
+        "value": "operational",
+        "as_of": "2026-11-28",
+        "source_id": "ca214-mtl2-nov",
+        "summary": "The November 28 network–facility record shows INFRAWIRE.NET at Cologix MTL2. A second network recorded its presence there on October 29."
+      },
+      "distinctness_review": "The municipal property point and the MTL2 site name are distinct from the other Montréal campuses already in snapshot 213.",
+      "successor_review": "Cologix continues to market this named Verdun property. Two participant records identify the same facility during the review period."
+    },
+    {
+      "project_stable_key": "curated:plessis-dc-le-plessis-robinson:proposed-data-centre",
+      "physical_site_stable_key": "curated:plessis-dc-le-plessis-robinson",
+      "site_name": "PLESSIS DC, Le Plessis-Robinson",
+      "name": "PLESSIS DC, proposed Le Plessis-Robinson data centre",
+      "country": "France",
+      "country_iso_a2": "FR",
+      "roles": [],
+      "context_source_ids": [
+        "fr214-plessis-notice"
+      ],
+      "locator": {
+        "source_id": "fr214-plessis-address",
+        "identity_source_ids": [
+          "fr214-plessis-notice",
+          "fr214-plessis-meeting"
+        ],
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            2.244743,
+            48.773662
+          ]
+        },
+        "scope": "reviewed_site_locator",
+        "scope_class": "government_address_point",
+        "authority": "official_source",
+        "derivation": "direct_geometry",
+        "method": "Use the national house-number point matching the project address on the prefectural notice.",
+        "precision": "Civic address point for the proposed development.",
+        "identity_review": "The prefecture and the public hearing both identify the project at 22 avenue Galilée.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The address record gives no feature-level positional uncertainty."
+      },
+      "status": {
+        "value": "announced",
+        "as_of": "2026-11-26",
+        "source_id": "fr214-plessis-applicant",
+        "summary": "PLESSIS DC presented its proposal at the November 26 public meeting. Its environmental and building permit applications were under review."
+      },
+      "distinctness_review": "Snapshot 213 contains no project for this property or municipality. The hearing and prefectural notice identify one development.",
+      "successor_review": "The consultation was scheduled to continue through February 17, 2027. The November meeting documents permitting."
+    }
+  ],
+  "operating_model_updates": [
+    {
+      "project_stable_key": "curated:cologix-mtl2-verdun:existing-operations",
+      "operating_model": "colocation",
+      "source_id": "ca214-mtl2-operator",
+      "identity_review": "Cologix markets the named MTL2 property for colocation."
+    }
+  ],
+  "efficiency_observations": [
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2015",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2016-03-31",
+      "target_date": null,
+      "low": 1.483,
+      "base": 1.483,
+      "high": 1.483,
+      "notes": "IIJ reports annual PUE of 1.483 for Matsue Data Center Park in FY2015 (April 2015 through March 2016), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2016",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2017-03-31",
+      "target_date": null,
+      "low": 1.426,
+      "base": 1.426,
+      "high": 1.426,
+      "notes": "IIJ reports annual PUE of 1.426 for Matsue Data Center Park in FY2016 (April 2016 through March 2017), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2017",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2018-03-31",
+      "target_date": null,
+      "low": 1.24,
+      "base": 1.24,
+      "high": 1.24,
+      "notes": "IIJ reports annual PUE of 1.240 for Matsue Data Center Park in FY2017 (April 2017 through March 2018), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2018",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2019-03-31",
+      "target_date": null,
+      "low": 1.209,
+      "base": 1.209,
+      "high": 1.209,
+      "notes": "IIJ reports annual PUE of 1.209 for Matsue Data Center Park in FY2018 (April 2018 through March 2019), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2020",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-03-31",
+      "target_date": null,
+      "low": 1.237,
+      "base": 1.237,
+      "high": 1.237,
+      "notes": "IIJ reports annual PUE of 1.237 for Matsue Data Center Park in FY2020 (April 2020 through March 2021), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2021",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-03-31",
+      "target_date": null,
+      "low": 1.221,
+      "base": 1.221,
+      "high": 1.221,
+      "notes": "IIJ reports annual PUE of 1.221 for Matsue Data Center Park in FY2021 (April 2021 through March 2022), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2022",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-03-31",
+      "target_date": null,
+      "low": 1.33,
+      "base": 1.33,
+      "high": 1.33,
+      "notes": "IIJ reports annual PUE of 1.33 for Matsue Data Center Park in FY2022 (April 2022 through March 2023), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2023",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-03-31",
+      "target_date": null,
+      "low": 1.33,
+      "base": 1.33,
+      "high": 1.33,
+      "notes": "IIJ reports annual PUE of 1.33 for Matsue Data Center Park in FY2023 (April 2023 through March 2024), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2024",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2025-03-31",
+      "target_date": null,
+      "low": 1.34,
+      "base": 1.34,
+      "high": 1.34,
+      "notes": "IIJ reports annual PUE of 1.34 for Matsue Data Center Park in FY2024 (April 2024 through March 2025), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-matsue-data-center-park:existing-operations",
+      "source_id": "jp214-iij-matsue-2025",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2026-03-31",
+      "target_date": null,
+      "low": 1.38,
+      "base": 1.38,
+      "high": 1.38,
+      "notes": "IIJ reports annual PUE of 1.38 for Matsue Data Center Park in FY2025 (April 2025 through March 2026), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-shiroi-data-center-campus:existing-operations",
+      "source_id": "jp214-iij-shiroi-2020",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2021-03-31",
+      "target_date": null,
+      "low": 1.5,
+      "base": 1.5,
+      "high": 1.5,
+      "notes": "IIJ reports annual PUE of 1.5 for Shiroi Data Center Campus in FY2020 (April 2020 through March 2021), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-shiroi-data-center-campus:existing-operations",
+      "source_id": "jp214-iij-shiroi-2021",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2022-03-31",
+      "target_date": null,
+      "low": 1.4,
+      "base": 1.4,
+      "high": 1.4,
+      "notes": "IIJ reports annual PUE of 1.4 for Shiroi Data Center Campus in FY2021 (April 2021 through March 2022), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-shiroi-data-center-campus:existing-operations",
+      "source_id": "jp214-iij-shiroi-2022",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2023-03-31",
+      "target_date": null,
+      "low": 1.31,
+      "base": 1.31,
+      "high": 1.31,
+      "notes": "IIJ reports annual PUE of 1.31 for Shiroi Data Center Campus in FY2022 (April 2022 through March 2023), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-shiroi-data-center-campus:existing-operations",
+      "source_id": "jp214-iij-shiroi-2023",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2024-03-31",
+      "target_date": null,
+      "low": 1.36,
+      "base": 1.36,
+      "high": 1.36,
+      "notes": "IIJ reports annual PUE of 1.36 for Shiroi Data Center Campus in FY2023 (April 2023 through March 2024), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-shiroi-data-center-campus:existing-operations",
+      "source_id": "jp214-iij-shiroi-2024",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2025-03-31",
+      "target_date": null,
+      "low": 1.32,
+      "base": 1.32,
+      "high": 1.32,
+      "notes": "IIJ reports annual PUE of 1.32 for Shiroi Data Center Campus in FY2024 (April 2024 through March 2025), covering the campus in operation during the year."
+    },
+    {
+      "project_stable_key": "curated:iij-shiroi-data-center-campus:existing-operations",
+      "source_id": "jp214-iij-shiroi-2025",
+      "metric": "pue",
+      "unit": "ratio",
+      "stage": "measured",
+      "method": "reported",
+      "confidence": 0.99,
+      "as_of_date": "2026-03-31",
+      "target_date": null,
+      "low": 1.31,
+      "base": 1.31,
+      "high": 1.31,
+      "notes": "IIJ reports annual PUE of 1.31 for Shiroi Data Center Campus in FY2025 (April 2025 through March 2026), covering the campus in operation during the year."
+    }
+  ],
+  "power_observations": [
+    {
+      "project_stable_key": "curated:plessis-dc-le-plessis-robinson:proposed-data-centre",
+      "source_id": "fr214-plessis-meeting",
+      "metric": "grid_connection_mw",
+      "stage": "planned",
+      "method": "reported",
+      "unit": "MW",
+      "as_of_date": "2026-11-26",
+      "target_date": null,
+      "low": 70,
+      "base": 70,
+      "high": 70,
+      "confidence": 0.99,
+      "notes": "Planned grid connection for the proposed site, as described at the November 26 public meeting. The figure represents connection capacity."
+    }
+  ]
+}
