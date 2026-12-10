@@ -1,0 +1,372 @@
+{
+  "format": "datacenter-atlas-update-input-v2",
+  "updated_at": "2026-12-09",
+  "output": "verified_construction_core/2026-12-09-research-twohundredthirteenth",
+  "base_dataset": "verified_construction_core/2026-12-09-research-twohundredtwelfth",
+  "base_manifest_sha256": "1574c473b1596bdd495f4bb9a98a4d68f065219890537886f0102d3788b34170",
+  "source_files": [
+    {
+      "path": "sources/research-countries-2026-12-09-twohundredthirteenth-primary-sources.json",
+      "sha256": "9fa31af1ae77571b7410902d6641e9434d75bf86b854d9d1929047bf1ea1dfbe"
+    }
+  ],
+  "additions": [
+    {
+      "project_stable_key": "curated:datasur-wanica:existing-operations",
+      "physical_site_stable_key": "curated:datasur-wanica",
+      "name": "Datasur Wanica data centre",
+      "site_name": "Datasur Wanica",
+      "country": "Suriname",
+      "country_iso_a2": "SR",
+      "locator": {
+        "source_id": "sr213-osm",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -55.2824326,
+            5.7488692
+          ]
+        },
+        "scope": "project_locator",
+        "scope_class": "osm_building_representative_point",
+        "authority": "community_mapped",
+        "derivation": "direct_geometry",
+        "identity_source_ids": [
+          "sr213-operator",
+          "sr213-association",
+          "sr213-facility"
+        ],
+        "method": "Calculate the area centroid of the named commercial building in WGS 84 and verify that the representative point falls inside the mapped outline.",
+        "identity_review": "The operator and local industry association identify the colocation business. The facility directory and mapped data-centre building agree on the Peprepinweg address in Wanica.",
+        "precision": "Interior representative point for the mapped Datasur property at Peprepinweg 96b.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The community map provides no surveyed positional accuracy."
+      },
+      "status": {
+        "value": "operational",
+        "as_of": "2026-10-09",
+        "source_id": "sr213-colo-video",
+        "summary": "In an October 9 video, Datasur offered rack space at its data centre. The presenter described customers placing their own servers there and renting the space they need."
+      },
+      "roles": [
+        {
+          "party": "Datasur",
+          "role": "operator",
+          "relationship_scope": "current",
+          "source_id": "sr213-operator"
+        }
+      ],
+      "distinctness_review": "Snapshot 212 has no Surinamese project or site. The commercial data-centre directory, industry association and addressed mapped building identify the Wanica facility.",
+      "successor_review": "Datasur continues to offer the colocation service on its facility page. The dated operator video describes the commercial rack product and the later platform notices concern individual services."
+    },
+    {
+      "physical_site_stable_key": "curated:newtelco-mainrz-karlstein",
+      "project_stable_key": "curated:newtelco-mainrz-karlstein:existing-operations",
+      "site_name": "NewTelco MainRZ, Karlstein am Main",
+      "name": "NewTelco MainRZ, existing colocation operations",
+      "country_iso_a2": "DE",
+      "country": "Germany",
+      "roles": [
+        {
+          "party": "NewTelco GmbH",
+          "role": "operator",
+          "relationship_scope": "current",
+          "source_id": "eu213-newtelco-offer"
+        },
+        {
+          "party": "Arelion",
+          "role": "user",
+          "relationship_scope": "current",
+          "source_id": "eu213-arelion"
+        },
+        {
+          "party": "EDIS Global",
+          "role": "user",
+          "relationship_scope": "current",
+          "source_id": "eu213-edis"
+        }
+      ],
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-03",
+        "source_id": "eu213-arelion",
+        "summary": "Arelion confirms service at NewTelco’s Frankfurt-area site. Its directory identifies the host as the MainRZ property in Karlstein am Main."
+      },
+      "context_source_ids": [
+        "eu213-directory"
+      ],
+      "locator": {
+        "source_id": "eu213-building",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.030866821884619,
+            50.0512305336198
+          ]
+        },
+        "scope": "reviewed_site_locator",
+        "scope_class": "mapped_building_polygon_centroid",
+        "authority": "compiled_reference",
+        "derivation": "coordinate_transform",
+        "identity_source_ids": [
+          "eu213-mainrz-address",
+          "eu213-edis"
+        ],
+        "method": "Centroid of the Bavarian LoD2 building ground surface at Am Kieswerk 12, transformed from ETRS89 / UTM zone 32N to WGS84.",
+        "precision": "Representative commercial property point for MainRZ in Karlstein am Main.",
+        "identity_review": "NewTelco and its hosting customer EDIS independently identify MainRZ at Am Kieswerk 12. A single cadastral building in the selected tile bears that complete civic address.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The building register supplies no feature-specific horizontal accuracy radius."
+      },
+      "distinctness_review": "The Am Kieswerk property is in Karlstein am Main in Bavaria. NewTelco also advertises separate Frankfurt-city properties; Arelion’s directory identifies its Frankfurt-area presence at this Karlstein address.",
+      "successor_review": "The December 3 carrier confirmation was checked against NewTelco’s facility page and EDIS’s current service location."
+    },
+    {
+      "project_stable_key": "curated:datavault-hamilton-te-rapa-32-the-boulevard:existing-operations",
+      "physical_site_stable_key": "curated:datavault-hamilton-te-rapa-32-the-boulevard",
+      "site_name": "DataVault Hamilton, Te Rapa Park",
+      "name": "DataVault Hamilton, existing colocation operations",
+      "country": "New Zealand",
+      "country_iso_a2": "NZ",
+      "roles": [
+        {
+          "role": "operator",
+          "party": "DataVault",
+          "relationship_scope": "current",
+          "source_id": "nz213-dv-hamilton-operator"
+        }
+      ],
+      "locator": {
+        "source_id": "nz213-dv-hamilton-address",
+        "identity_source_ids": [
+          "nz213-dv-hamilton-property",
+          "nz213-dv-hamilton-operator"
+        ],
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            175.22463470000744,
+            -37.741241015786635
+          ]
+        },
+        "scope": "reviewed_site_locator",
+        "scope_class": "government_address_point",
+        "authority": "official_source",
+        "derivation": "direct_geometry",
+        "method": "Select the Toitū Te Whenua NZ Addresses feature for 32 The Boulevard, Te Rapa Park, Hamilton, and use its published WGS84 address point.",
+        "precision": "Official civic address point for the Te Rapa Park property.",
+        "identity_review": "VpsCity identifies DataVault Hamilton at the full street address. DataVault’s operator page identifies its facility in Te Rapa.",
+        "horizontal_uncertainty_metres": null,
+        "uncertainty_reason": "The address register gives no feature-level horizontal uncertainty."
+      },
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-08",
+        "source_id": "nz213-dv-hamilton-presence",
+        "summary": "The December 8, 2026 network–facility record identifies Voyager Internet at DataVault Hamilton."
+      },
+      "distinctness_review": "The 212 baseline contains no Hamilton DataVault or 32 The Boulevard property. Grafton, the nearest listed facility, is a separate site in Auckland more than 100 km away.",
+      "successor_review": "DataVault offers rack colocation at Te Rapa, VpsCity names the host and address, and the December Voyager record corroborates continuing operations."
+    }
+  ],
+  "status_updates": [
+    {
+      "project_stable_key": "curated:equinix-mu4-munich-data-center:mu4-existing-operations",
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-03",
+        "source_id": "eu213-arelion",
+        "summary": "Arelion confirms service at the operating Equinix MU4 campus. Its location directory and Equinix both identify the Aschheim address."
+      },
+      "context_source_ids": [
+        "eu213-directory",
+        "eu213-mu4"
+      ],
+      "identity_review": "The named MU4 campus and its Dywidagstrasse 10 address match the existing MU4 operating project. The separately tracked Phase 3 has no phase-specific claim in this source.",
+      "successor_review": "Arelion’s December 3 service confirmation postdates the August 19 observation and its own Q3 location listing."
+    },
+    {
+      "project_stable_key": "curated:datavault-grafton-road-auckland:existing-operations",
+      "status": {
+        "value": "operational",
+        "as_of": "2026-12-08",
+        "source_id": "nz213-dv-auckland-presence",
+        "summary": "The December 8, 2026 network–facility record identifies Voyager Internet at DataVault Auckland."
+      },
+      "identity_review": "The network association is for facility 2099 at 162 Grafton Road in Auckland. The existing project uses this same address and DataVault operator.",
+      "successor_review": "The December observation covers existing Grafton operations. The operator separately announced future delivery of Halls 4 and 5."
+    }
+  ],
+  "operating_model_updates": [
+    {
+      "project_stable_key": "curated:datasur-wanica:existing-operations",
+      "operating_model": "colocation",
+      "source_id": "sr213-colo-video",
+      "identity_review": "The commercial offer states that customers place their own servers in the operator’s data centre and rent their required space. Datasur’s facility page describes the same rack-space product."
+    },
+    {
+      "project_stable_key": "curated:newtelco-mainrz-karlstein:existing-operations",
+      "operating_model": "retail_colocation",
+      "source_id": "eu213-newtelco-offer",
+      "identity_review": "The operator sells unit rack space and dedicated cages and identifies this property in its colocation product brochure."
+    },
+    {
+      "project_stable_key": "curated:datavault-hamilton-te-rapa-32-the-boulevard:existing-operations",
+      "operating_model": "retail_colocation",
+      "source_id": "nz213-dv-hamilton-operator",
+      "identity_review": "DataVault offers half racks, full racks and cages at its Hamilton location."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc2-vitry:existing-operations",
+      "operating_model": "retail_colocation",
+      "source_id": "model213-par2",
+      "identity_review": "Opcore offers cabinet space at PAR2 and identifies hundreds of business customers at the facility."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc3-vitry:existing-operations",
+      "operating_model": "colocation",
+      "source_id": "model213-par3",
+      "identity_review": "Opcore offers dedicated cages and private halls at PAR3."
+    },
+    {
+      "project_stable_key": "curated:opcore-dc5-saint-ouen:existing-operations",
+      "operating_model": "wholesale_colocation",
+      "source_id": "model213-par5",
+      "identity_review": "Opcore markets private suites of at least one megawatt to hyperscale customers at PAR5."
+    },
+    {
+      "project_stable_key": "curated:green-mountain-osl-enebakk-campus:existing-operations",
+      "operating_model": "colocation",
+      "source_id": "model213-enebakk",
+      "identity_review": "Green Mountain describes a mix of dedicated and multi-tenant colocation buildings at its operating Enebakk campus."
+    },
+    {
+      "project_stable_key": "curated:green-mountain-osl-hamar-heggvin:three-operating-buildings",
+      "operating_model": "wholesale_colocation",
+      "source_id": "model213-hamar",
+      "identity_review": "Green Mountain identifies TikTok as the sole tenant under contract for all three buildings in this project."
+    },
+    {
+      "project_stable_key": "curated:green-mountain-lon-east-romford-campus:14mw-ai-ready-capacity",
+      "operating_model": "wholesale_colocation",
+      "source_id": "model213-romford",
+      "identity_review": "Green Mountain contracted the Romford expansion's full 14 MW to one neocloud customer."
+    },
+    {
+      "project_stable_key": "curated:digital-realty-mba2-mombasa-kongoni-road:existing-operations",
+      "operating_model": "colocation",
+      "source_id": "model213-mombasa",
+      "identity_review": "Digital Realty offers both individual cabinets and larger suites at its MBA2 facility."
+    },
+    {
+      "project_stable_key": "curated:ascenty-fortaleza-ftz01-maracanau:existing-commercial-operations",
+      "operating_model": "colocation",
+      "source_id": "model213-fortaleza",
+      "identity_review": "Ascenty identifies colocation space and service for customers in its Fortaleza facility brochure."
+    },
+    {
+      "project_stable_key": "curated:onix-accra-amrahia-data-centre:existing-operations",
+      "operating_model": "colocation",
+      "source_id": "model213-accra",
+      "identity_review": "Onix describes its Ghana facility as a commercial colocation centre and offers space to customers."
+    }
+  ],
+  "annual_energy_observations": [
+    {
+      "project_stable_key": "curated:hetzner-falkenstein-data-center-park:operating-campus",
+      "source_id": "de213-hetzner-fsn1-electricity-2022",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "low": 159514.692,
+      "base": 159514.692,
+      "high": 159514.692,
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "notes": "Calendar 2022 electricity use for Hetzner’s Falkenstein campus (FSN1), including data-centre operations, server and rack production, software development and warehouse logistics. The operator counts renewable electricity generated and used on site plus renewable grid purchases. Fuel use is reported separately."
+    },
+    {
+      "project_stable_key": "curated:hetzner-falkenstein-data-center-park:operating-campus",
+      "source_id": "de213-hetzner-fsn1-electricity-2023",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "low": 166127.993,
+      "base": 166127.993,
+      "high": 166127.993,
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "notes": "Calendar 2023 electricity use for Hetzner’s Falkenstein campus (FSN1), including data-centre operations, server and rack production, software development and warehouse logistics. The operator counts renewable electricity generated and used on site plus renewable grid purchases. Fuel use is reported separately."
+    },
+    {
+      "project_stable_key": "curated:hetzner-falkenstein-data-center-park:operating-campus",
+      "source_id": "de213-hetzner-fsn1-electricity-2024",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "low": 179636.36,
+      "base": 179636.36,
+      "high": 179636.36,
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "notes": "Calendar 2024 electricity use for Hetzner’s Falkenstein campus (FSN1), including data-centre operations, server and rack production, software development and warehouse logistics. The operator counts renewable electricity generated and used on site plus renewable grid purchases. Fuel use is reported separately."
+    },
+    {
+      "project_stable_key": "curated:hetzner-nuremberg-data-center-park:operating-campus",
+      "source_id": "de213-hetzner-nbg1-electricity-2022",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "low": 49137.05,
+      "base": 49137.05,
+      "high": 49137.05,
+      "confidence": 0.99,
+      "as_of_date": "2022-12-31",
+      "target_date": null,
+      "notes": "Calendar 2022 electricity use for Hetzner’s Nürnberg campus (NBG1), including data-centre operations and customer support. The operator counts renewable electricity generated and used on site plus renewable grid purchases. Fuel use is reported separately."
+    },
+    {
+      "project_stable_key": "curated:hetzner-nuremberg-data-center-park:operating-campus",
+      "source_id": "de213-hetzner-nbg1-electricity-2023",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "low": 50517.156,
+      "base": 50517.156,
+      "high": 50517.156,
+      "confidence": 0.99,
+      "as_of_date": "2023-12-31",
+      "target_date": null,
+      "notes": "Calendar 2023 electricity use for Hetzner’s Nürnberg campus (NBG1), including data-centre operations and customer support. The operator counts renewable electricity generated and used on site plus renewable grid purchases. Fuel use is reported separately."
+    },
+    {
+      "project_stable_key": "curated:hetzner-nuremberg-data-center-park:operating-campus",
+      "source_id": "de213-hetzner-nbg1-electricity-2024",
+      "metric": "annual_energy_mwh",
+      "unit": "MWh/year",
+      "stage": "measured",
+      "method": "reported",
+      "low": 55170.357,
+      "base": 55170.357,
+      "high": 55170.357,
+      "confidence": 0.99,
+      "as_of_date": "2024-12-31",
+      "target_date": null,
+      "notes": "Calendar 2024 electricity use for Hetzner’s Nürnberg campus (NBG1), including data-centre operations and customer support. The operator counts renewable electricity generated and used on site plus renewable grid purchases. Fuel use is reported separately."
+    }
+  ],
+  "attribution_files": [
+    {
+      "path": "sources/notices/bavaria-mainrz-attribution.txt",
+      "sha256": "f35f8411fcbc838cbd6faacc24ea5522be0bbde5c9c745d37c43a6358d1d49af"
+    }
+  ]
+}
